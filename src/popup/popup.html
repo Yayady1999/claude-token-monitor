@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Token Monitor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div>
+        <h1>Claude Token Monitor</h1>
+        <p class="sub">Local-only · Privacy-first analytics</p>
+      </div>
+      <span class="ver">v1.0</span>
+    </header>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="insights">Insights</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </section>
+
+    <main id="tab-insights" class="panel active">
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-label">Total Tokens</span>
+          <span class="stat-val" id="s-total">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Conversations</span>
+          <span class="stat-val" id="s-convs">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Avg / Conv</span>
+          <span class="stat-val" id="s-avg">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">In / Out</span>
+          <span class="stat-val sm" id="s-io">0 / 0</span>
+        </div>
+      </div>
+
+      <h2>Top Conversations</h2>
+      <ul id="top-list" class="list">
+        <li class="empty">No tracked conversations yet.</li>
+      </ul>
+    </main>
+
+    <main id="tab-settings" class="panel">
+      <label class="toggle">
+        <span>Show dashboard above input bar</span>
+        <input type="checkbox" id="opt-visible" />
+      </label>
+      <label class="toggle">
+        <span>Expand details by default</span>
+        <input type="checkbox" id="opt-expanded" />
+      </label>
+      <label class="toggle">
+        <span>Show source labels (Exact / Est.)</span>
+        <input type="checkbox" id="opt-source" />
+      </label>
+      <label class="toggle">
+        <span>Show context % on extension badge</span>
+        <input type="checkbox" id="opt-badge" />
+      </label>
+
+      <div class="field">
+        <span>Theme</span>
+        <select id="opt-theme">
+          <option value="auto">Auto</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span>Warning thresholds (%)</span>
+        <div class="thresh-row">
+          <input type="number" id="opt-yellow" min="10" max="99" title="Yellow threshold" />
+          <input type="number" id="opt-orange" min="10" max="99" title="Orange threshold" />
+          <input type="number" id="opt-red" min="10" max="100" title="Red threshold" />
+        </div>
+      </div>
+
+      <div class="field">
+        <span>Retention (days)</span>
+        <input type="number" id="opt-retention" min="1" max="365" />
+      </div>
+
+      <button id="btn-reset" class="danger">Reset all stored analytics</button>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
